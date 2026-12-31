@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Tenth</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Fell;src:url(assets/fell.woff2)}@font-face{font-family:Fell;src:url(assets/digits.woff2);size-adjust:94%;unicode-range:U+30-39,U+25,U+2B,U+D7}
+html,body{margin:0;height:100%;background:#07090b;color:#e8dcc4;font:20px Fell,Georgia,serif;overflow:hidden;user-select:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#u{opacity:0;transition:opacity .3s;display:flex;flex-direction:column;align-items:center;gap:18px}#u.on{opacity:1}
+h1{font-weight:400;font-size:clamp(40px,9vmin,84px);margin:0}p{margin:0;color:#b9ad95}
+#bar{width:min(360px,60vw);height:4px;background:#2a2620}#bar b{display:block;height:100%;width:0;background:#c98a3a}
+button{font:inherit;color:#e8dcc4;background:#15130f;border:1px solid #6b5a3c;min-height:48px;padding:8px 26px;cursor:pointer}button:focus-visible{outline:2px solid #e0a550;outline-offset:3px}
+</style></head><body><div id="u"><h1>The Tenth</h1><p id="t"></p><div id="bar"><b></b></div><button id="s">Play now, update later</button></div>
+<script>
+const $ = i => document.getElementById(i), say = m => window.chrome?.webview ? window.chrome.webview.postMessage(m) : window.TenthApp?.say(m); let on = 0;
+// called by the app while it downloads: done and all are bytes
+window.tenthWait = (name, done, all) => { if (!on) { on = 1; $('u').className = 'on'; $('s').focus(); } const mb = x => (x / 1048576).toFixed(all < 1e7 ? 1 : 0); $('t').textContent = 'Getting version ' + name + (all ? ', ' + mb(done) + ' of ' + mb(all) + ' MB' : ''); $('bar').firstChild.style.width = (all ? done / all * 100 : 0) + '%'; };
+$('s').onclick = () => say('skip'); window.tenthBack = () => say(on ? 'skip' : 'leave'); window.tenthPad = (x, y, rx, ry, k) => { if (on && k & 3) say('skip'); };
+</script></body></html>
