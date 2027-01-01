@@ -1,0 +1,8 @@
+const l="The next area";function o(t){t.innerHTML=`
+    <div class="loading-label">Loading</div>
+    <h2></h2>
+    <div class="loading-track" role="progressbar" aria-label="Loading">
+      <b></b>
+    </div>
+    <span class="loading-percent" aria-hidden="true"></span>
+    <p>Step out of green areas to avoid heavy blows.</p>`}function r(t){const e=document.querySelector("#title.loading #bar h2");e&&(e.textContent=t||l,e.classList.toggle("long",e.textContent.length>24))}function s(t){const e=document.getElementById("title"),n=document.getElementById("bar");if(t>=1){if(n.hidden=!0,!e.classList.contains("loading"))return;e.classList.remove("loading"),e.classList.contains("travelling")?(e.classList.remove("travelling"),e.hidden=!0):e.querySelector("#folk .chosen, #folk.new button")?.focus({preventScroll:!0});return}(!e.classList.contains("loading")||e.hidden)&&(n.querySelector("h2")||o(n),e.classList.toggle("travelling",e.hidden||e.style.opacity==="0"),e.style.opacity=e.style.pointerEvents="",e.hidden=n.hidden=!1,e.classList.add("loading"),r(l));const i=n.querySelector(".loading-track"),a=Math.min(99,Math.round(t*100));i.firstElementChild.style.width=t*100+"%",i.getAttribute("aria-valuenow")!==String(a)&&(i.setAttribute("aria-valuenow",a),n.querySelector(".loading-percent").textContent=a+"%")}export{r as loadingPlace,s as showLoading};

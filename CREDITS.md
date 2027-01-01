@@ -13,6 +13,7 @@ Everything in this build is either made for it or used under the licence listed 
 | Zstandard decoder | zstddec, Don McCurdy; Zstandard, Meta | MIT; BSD 3-Clause |
 | Typefaces | Grenze, The Grenze Project Authors, github.com/Omnibus-Type/Grenze; Pirata One, Rodrigo Fuenzalida and Nicolas Massi (both with fewer characters) | SIL Open Font License 1.1 (ui/fonts/Grenze-OFL.txt, ui/fonts/PirataOne-OFL.txt) |
 | Some of the item and skill pictures (ui/art/): concept pictures, cropped and recolored | Made with Meshy, meshy.ai | CC BY 4.0, creativecommons.org/licenses/by/4.0 |
+| The pictures of the crafting bench, the materials and the single items (ui/art/bench, m-*, and the g-* named after one item) | supplied by the game's owner | belongs to the game |
 | Portraits on the title and the character list (ui/art/portraits.webp) | Generated with OpenAI for this game | Made for this game |
 
 Made for this game, no outside source: Tobin Marrow's skull, horns, body and animation, the knight's armour and weapon, the coffins, spades and candles his dead carry, the Undercroft, the cathedral, its stained glass, tombs, statues and every other prop, all surface textures except the scans above, effects, line icons, music and sounds (generated in code). The other painted pictures of the interface were made for this game and supplied by its owner.
