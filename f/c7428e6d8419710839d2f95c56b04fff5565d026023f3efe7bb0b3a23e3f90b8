@@ -1,0 +1,1 @@
+const r=t=>document.getElementById(t),n={get(t,e){try{return JSON.parse(localStorage.getItem("tenth."+t))??e}catch{return e}},set(t,e){try{return localStorage.setItem("tenth."+t,JSON.stringify(e)),!0}catch{return!1}}};export{r as $,n as store};

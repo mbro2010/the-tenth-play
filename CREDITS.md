@@ -11,10 +11,11 @@ Everything in this build is either made for it or used under the licence listed 
 | Texture decoding | Basis Universal transcoder, Binomial LLC | Apache 2.0 |
 | Texture container reader | ktx-parse, Don McCurdy | MIT |
 | Zstandard decoder | zstddec, Don McCurdy; Zstandard, Meta | MIT; BSD 3-Clause |
-| Typeface | IM FELL DW Pica, Igino Marini, iginomarini.com | SIL Open Font License 1.1 (assets/fell-LICENSE.txt) |
-| Numerals in the interface | EB Garamond (a few characters of it), The EB Garamond Project Authors | SIL Open Font License 1.1 (assets/digits-LICENSE.txt) |
+| Typefaces | Grenze, The Grenze Project Authors, github.com/Omnibus-Type/Grenze; Pirata One, Rodrigo Fuenzalida and Nicolas Massi (both with fewer characters) | SIL Open Font License 1.1 (ui/fonts/Grenze-OFL.txt, ui/fonts/PirataOne-OFL.txt) |
+| Some of the item and skill pictures (ui/art/): concept pictures, cropped and recolored | Made with Meshy, meshy.ai | CC BY 4.0, creativecommons.org/licenses/by/4.0 |
+| Portraits on the title and the character list (ui/art/portraits.webp) | Generated with OpenAI for this game | Made for this game |
 
-Made for this game, no outside source: Tobin Marrow's skull, horns, body and animation, the knight's armour and weapon, the coffins, spades and candles his dead carry, the Undercroft, the cathedral, its stained glass, tombs, statues and every other prop, all surface textures except the scans above, effects, icons, music and sounds (generated in code).
+Made for this game, no outside source: Tobin Marrow's skull, horns, body and animation, the knight's armour and weapon, the coffins, spades and candles his dead carry, the Undercroft, the cathedral, its stained glass, tombs, statues and every other prop, all surface textures except the scans above, effects, line icons, music and sounds (generated in code). The other painted pictures of the interface were made for this game and supplied by its owner.
 
 Tools used to make it, not shipped: Blender (GPL), Python, NumPy, FFmpeg, scikit-image, xatlas, ktx2-encoder, meshoptimizer (MIT), esbuild (MIT).
 
@@ -23,4 +24,4 @@ Tools used to make it, not shipped: Blender (GPL), Python, NumPy, FFmpeg, scikit
 - **WebView2Loader.dll** (Windows app only), Copyright (C) Microsoft Corporation, BSD-style licence. The licence text is installed next to it as `WebView2-LICENSE.txt`.
 - The Windows installer is made with **NSIS** (zlib/libpng licence).
 - The Android app adds no third-party code.
-- The app icon is drawn by `app/icon.py`, using the IM Fell letters credited above.
+- The app icon is drawn by `app/icon.py`, using letters of IM FELL DW Pica, Igino Marini, iginomarini.com, SIL Open Font License 1.1.
