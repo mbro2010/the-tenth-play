@@ -1,0 +1,37 @@
+import{ATTRS as y,EACH as $,ANAME as p,AWHAT as I,nextMile as R,reached as L,asks as N,lacks as T}from"game";const i=t=>String(t).replace(/[<>&"]/g,a=>"&#"+a.charCodeAt(0)+";"),u=t=>String(Math.round(t*1e3)/1e3);function W(t){const[,a]=t.split(":");return[t,"plus:"+a,"minus:"+a,"plus:"+y[0],"ahelp"].find(r=>document.querySelector('#pg-attr [data-do="'+CSS.escape(r)+'"]:enabled'))}function F(t,a,A){const r=t.s;(t.planOwner!==r.me||t.left()<0)&&(t.planOwner=r.me,t.plan={},t.help=!1);const c=t.left(),f=r.spare>c,h=r.S,m=f?t.planned(t.plan):h,b=(n,o,e,l,s)=>`<button data-do="${n}:${o}" aria-label="${s} ${i(p[o])}" ${l?"disabled":""}>${e}</button>`,M=n=>{const o=t.plan[n]||0;return`<div class="allocation ${o?"pending":""}">
+      <i class="seal ${n}"></i>
+      <div class="effect"><div><strong>${i(p[n])}</strong>
+        <span>${h.A[n].all}${o?` <b>+ ${o}</b>`:""}</span></div>
+        ${i(I[n])}.</div>
+      ${b("minus",n,"−",!o,"Remove one from")}
+      ${b("plus",n,"+",!c,"Add one to")}
+    </div>`},w=document.getElementById("attrside"),C=document.getElementById("attrs");document.getElementById("pg-attr").onkeydown=n=>{t.help&&["PageUp","PageDown"].includes(n.key)&&(n.preventDefault(),t.hud.scroll((n.key==="PageDown"?1:-1)*w.querySelector(".attr-notes").clientHeight*.8))},C.innerHTML=`<header>
+      <h2 class="gilt">Attributes</h2>
+      <span aria-live="polite"><b>${c}</b> ${c===1?"point":"points"} left</span>
+      <button data-do="ahelp" aria-expanded="${!!t.help}">${t.help?"Numbers":"Details"}</button>
+    </header>
+    ${y.map(M).join("")}
+    <div class="allocation-hint">${$} points per level · Hold + to add ${$}</div>`;const E=a.map(([n,o,e])=>{const l=u(o(h)),s=u(o(m));return`<tr class="${l!==s?"changed":""}"><th scope="row">${n}</th><td>${l}${e}</td><td>${s}${e}</td></tr>`});w.innerHTML=`${t.help?O():`
+    <table aria-label="How you move and fight" aria-live="polite">
+      <thead><tr><th>Preview</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>${E.join("")}</tbody>
+    </table>`}
+    <footer>
+      ${t.btn("noplan","Undo",{c:"iron",off:!f})}
+      ${t.btn("place","Confirm",{c:"iron primary",off:!f})}
+    </footer>`;function O(){const n=[...Object.values(r.gear),...r.inv].filter(e=>e&&Object.keys(N(e)).length&&T(r.H(),e).length&&!A(r.me.cls,e)),o=y.map(e=>{const{own:l,all:s}=m.A[e],[g,B]=R(e,s),v=L(e,s).at(-1),d=Math.min(c,$),D=d&&t.planned({...t.plan,[e]:(t.plan[e]||0)+d}),x=d?a.flatMap(([P,H,k,q])=>{if(!q.includes(e))return[];const j=u(H(m)),S=u(H(D));return j===S?[]:[`${P} ${j}${k} to ${S}${k}`]}):[];return`<section>
+        ${b("five",e,"+"+(d||$),!c,"Add up to five to")}
+        <strong>${i(p[e])} · ${s}</strong>
+        <div>${l} your own, ${s-l} from gear and the Window</div>
+        <progress value="${s}" max="${g}"></progress>
+        ${v?`Reached at ${v[0]} · ${i(v[2])}. `:""}At ${g} · ${i(B)}.
+        ${x.length?`<p>${d} more · ${x.join(", ")}</p>`:""}
+      </section>`});return`<div class="attr-notes scr" data-s="milestones" tabindex="0">
+      <h3>How attributes work</h3>
+      Tap + to try one point or hold for ${$}. Only Confirm spends points.
+      The first 200 in one attribute count in full, the next 200 half, the rest a quarter.
+      The Healer in the camp gives points back for gold.
+      ${o.join("")}
+      ${n.length?"<h3>You carry things that ask for more</h3>":""}
+      ${n.map(e=>`<p>${i(e.name)} · ${T(r.H(),e).map(([l,s])=>`${s} ${i(p[l])}, you have ${h.A[l].all}`).join(", ")}</p>`).join("")}
+    </div>`}}export{W as allocationFocus,F as attributes};
